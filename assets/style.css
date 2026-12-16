@@ -46,6 +46,14 @@ body {
   .letter { margin-left: max(2rem, calc(50vw - 22em)); }
 }
 
+.portrait {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  margin: 0 0 1.25em;
+}
+
 h1 {
   font: inherit;
   font-weight: 600;
