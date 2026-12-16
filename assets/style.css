@@ -1,0 +1,110 @@
+/* dfaber.dev: a letter. One typeface (Nunito Sans), one column. */
+
+:root {
+  --paper: #FCFCFA;
+  --ink: #22302A;
+  --quiet: #66736C;
+  --link: #2F5D4A;
+  --hair: #E2E6E2;
+  --font: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #18201C;
+    --ink: #E3E8E4;
+    --quiet: #9AA69F;
+    --link: #A9D3BE;
+    --hair: #2E3A34;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--link); color: var(--paper); }
+
+/* The column sits a little left of centre, like text on a page. */
+.letter {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 14vh, 9rem) clamp(1.25rem, 5vw, 2rem) clamp(4rem, 14vh, 8rem);
+}
+@media (min-width: 1100px) {
+  .letter { margin-left: max(2rem, calc(50vw - 22em)); }
+}
+
+h1 {
+  font: inherit;
+  font-weight: 600;
+  margin: 0 0 1.65em;
+}
+
+p { margin: 0 0 1.1em; hanging-punctuation: first; }
+
+a, .reveal {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+  text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent);
+}
+a:hover, .reveal:hover { text-decoration-color: currentColor; }
+
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+
+/* the inline toggle reads as part of the sentence */
+.reveal {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration-style: dotted;
+}
+.reveal::after {
+  content: "+";
+  display: inline-block;
+  margin-left: .15em;
+  font-size: .8em;
+  transition: transform .2s ease;
+}
+.reveal[aria-expanded="true"]::after { transform: rotate(45deg); }
+
+/* what opens under it */
+.aside {
+  margin: -.2em 0 1.6em;
+  padding-left: 1.1em;
+  border-left: 1px solid var(--hair);
+  font-size: .875em;
+  line-height: 1.55;
+}
+.aside:not([hidden]) { animation: open .28s ease-out; }
+@keyframes open {
+  from { opacity: 0; transform: translateY(-.35em); }
+}
+.aside dl { margin: 0 0 1em; }
+.aside dt { font-weight: 600; }
+.aside dd { margin: 0 0 .7em; color: var(--quiet); }
+.aside p { margin: 0; }
+
+.close { margin-top: 1.8em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aside:not([hidden]) { animation: none; }
+  .reveal::after { transition: none; }
+}
+
+.nb { white-space: nowrap; }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daan Faber</title>
+  <meta name="description" content="Daan Faber, technical consultant at One-IT, a Microsoft Business Central partner in Leeuwarden.">
+  <link rel="canonical" href="https://dfaber.dev/">
+  <meta property="og:title" content="Daan Faber">
+  <meta property="og:description" content="Technical consultant at One-IT, a Microsoft Business Central partner in Leeuwarden.">
+  <meta property="og:url" content="https://dfaber.dev/">
+  <meta property="og:type" content="profile">
+  <meta name="theme-color" content="#FCFCFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18201C" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="letter">
+    <h1>Hi, I'm Daan.</h1>
+
+    <p>I'm a technical consultant at <a href="https://www.one-it.nl/en/"><span class="nb">One-IT</span></a>, a Microsoft Business Central partner in Leeuwarden. There are three of us, so I get to see the whole job: setting Business Central up for new customers, moving companies from Navision to Business Central in the cloud, keeping their systems running, and writing the custom code for whatever the standard product doesn't do.</p>
+
+    <p>We also build
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="apps">our own apps</button>
+      for Business Central, which customers install straight from AppSource.</p>
+
+    <div class="aside" id="apps" hidden>
+      <dl>
+        <dt>PDF Document Merge</dt>
+        <dd>Puts your letterhead under invoices and attaches your terms automatically.</dd>
+        <dt>Find and Replace</dt>
+        <dd>Replaces a wrong code in every table at once, across companies if needed.</dd>
+        <dt>Copy and Paste</dt>
+        <dd>Pastes a long text into a quote or order and splits it over the text lines.</dd>
+        <dt><span class="nb">One-IT</span> Kolibrie Extension</dt>
+        <dd>One app with modules you switch on as needed, from custom statuses to a webshop link.</dd>
+        <dt>Personalization Transfer</dt>
+        <dd>Moves roles and users' page personalizations to a new environment.</dd>
+        <dt>ABC Classification</dt>
+        <dd>Sorts items, customers and vendors by how much they matter, without Excel.</dd>
+        <dt>Clockify Connector</dt>
+        <dd>Brings hours from Clockify into the project journal.</dd>
+      </dl>
+      <p><a href="https://www.one-it.nl/en/our-products/">More about each app on the <span class="nb">One-IT</span> site</a></p>
+    </div>
+
+    <p>Our customers work in shipping, water sports, home furnishing, machine building, transport and technical wholesale. Some have been with <span class="nb">One-IT</span> since 2013.</p>
+
+    <p class="close">If you'd like to get in touch, about work or anything else, you can find me on <a href="https://www.linkedin.com/in/daan-faber/">LinkedIn</a> or reach me through <a href="https://www.one-it.nl/en/contact-us/"><span class="nb">One-IT</span></a>.</p>
+  </main>
+
+  <script>
+    document.querySelectorAll('.reveal').forEach(function (btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        panel.hidden = open;
+      });
+    });
+  </script>
+</body>
+</html>
